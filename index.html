@@ -305,6 +305,24 @@ p, dd, figcaption, blockquote, li { text-wrap: pretty; }
 
 @media (min-width: 900px) and (max-width: 1023px) { .contact .contact__actions { grid-template-columns: 1fr; } }
 
+/* kadriranje: auto, far ili sedište uvek ostaju u okviru, na svakom ekranu */
+img[src$="rad-cayenne.jpg"] { object-position: 50% 60%; }
+img[src$="pp-farovi-pre.jpg"], img[src$="pp-farovi-posle.jpg"] { object-position: 30% 50%; }
+img[src$="sedista-pre.jpg"], img[src$="sedista-posle.jpg"] { object-position: 50% 55%; }
+.svc__thumb img[src$="usluga-keramika.jpg"] { object-position: 50% 75%; }
+.svc__thumb img[src$="usluga-enterijer.jpg"] { object-position: 50% 80%; }
+.svc__thumb img[src$="usluga-farovi.jpg"] { object-position: 50% 20%; }
+.svc__thumb img[src$="usluga-detalji.jpg"] { object-position: 50% 30%; }
+/* okvir postupka nikad nije uži od kvadrata, pa se auto ne seče sa strane */
+.steps__media { width: 100%; height: auto; align-self: start; aspect-ratio: 1 / 1; max-height: calc(100vh - var(--nav) - 12vh); }
+@media (max-width: 899px) {
+  .ba__frame { aspect-ratio: 1 / 1; }
+  .hero__zoom img { object-position: 62% 46%; }
+  /* galerija na telefonu: svaka fotografija u svom formatu, ista visina */
+  .gallery .gcard__img { width: auto; height: min(88vw, 56svh); aspect-ratio: var(--ar); }
+  .gallery .gcard--more { width: min(78vw, 340px); height: min(88vw, 56svh); aspect-ratio: auto; }
+}
+
 /* Instagram ikonica */
 .ig { width: 18px; height: 18px; flex: none; }
 .btn .ig, .link .ig, .iglink .ig { transform: none !important; }
